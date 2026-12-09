@@ -24,6 +24,30 @@
           "value": "该问题检验各个非平凡辅助系统维数下的最优因子是否相同，允许条件系统为一维。"
         }
       },
+      "review": {
+        "boundary_cases": "With dim A equal to one both information quantities vanish, so the target uses dim A at least two. Dim B equal to one is included and reduces CMI to MI. A one-dimensional input makes the ratio domain empty, and a one-dimensional output makes each eligible numerator zero.",
+        "correspondence": {
+          "conclusion": "The target asserts simultaneously that the fixed-size MI coefficient is constant in A and the fixed-size CMI coefficient is constant in A and B.",
+          "correspondence": "At each fixed choice of ancillary dimensions, the supremum ranges over all states with a strictly positive input information. Ordinary quantum DPI bounds the ratios between zero and one. Including zero fixes the empty-set convention. Rescaling from bits to nats preserves the ratios. Section II.B explicitly identifies the trivial B case.",
+          "definitions": "Positive semidefinite, trace-one complex matrices describe all finite-dimensional density operators and include matrices of deficient rank. The partial traces give the indicated marginals. For a density operator the sum of negative eigenvalue times its logarithm is the von Neumann entropy. Natural logs give a common factor relative to the base-two source and cancel in both ratios.",
+          "hypotheses": "The CPTP channel has arbitrary positive input and output dimensions. The finite Kraus representation ranges over all finite-dimensional CPTP maps and acts as the identity on the auxiliary tensor factors. With dim A equal to one both information quantities vanish, so the target uses dim A at least two. Dim B equal to one is included and reduces CMI to MI. A one-dimensional input makes the ratio domain empty, and a one-dimensional output makes each eligible numerator zero.",
+          "reviewer": "site-review-gJeXdoWXCVio3bSf2OeeH785lHJjK8h2w8FVfMuePY0",
+          "scope": "The second question in the closing paragraph of Section II.B asks about fixed-dimension entropy coefficients. The quantum extension of the coefficient equality of Theorem II.1 is its first question. Section III.C separately asks whether some finite bound on auxiliary dimensions suffices.",
+          "source_statement": "Section II.B, v3 PDF pp. 9–10, Eqs. (12)–(13) and the closing paragraph. https://arxiv.org/html/2010.14682v3#S2.SS2.p5"
+        },
+        "dependencies": "Von Neumann entropy and finite-dimensional Kraus representations, partial traces and monotonicity in v3 Eqs. (10)–(13). The frozen Lean file imports only the three displayed Mathlib modules.",
+        "domains": "All finite-dimensional complex quantum channels between positive dimensions and all corresponding density matrices, including singular ones.",
+        "evidence": {
+          "audit_sha256": "525369dd029263124ba854f877c8226e05fa8c494b6ef19efa6180b13f735779",
+          "owner_pull_request": 1,
+          "proposal_sha256": "14699b938b5a5d85b745fb101be0b15716fb4c835baf81b32af0778b0e4c5a7c"
+        },
+        "nonvacuity": "With two-dimensional C and the identity channel, a perfectly correlated classical bit on A and C with a pure independent state on B gives positive input information and ratio one for both coefficients. It embeds in all allowed auxiliary dimensions.",
+        "preparer": "site-publication-b2d8d3b0596df1176d5a6769d1284132392f5509",
+        "reviewer": "site-review-gJeXdoWXCVio3bSf2OeeH785lHJjK8h2w8FVfMuePY0",
+        "source_sha256": "efb658656c8d0874ed29b9bfb224212ac5e67ea21063024fd6828057c7e1f011",
+        "target_digest": "ac467b730fab28d318340822a80071fed5c0d7566fd24356f83e2cab797ff3f6"
+      },
       "source": {
         "authors": [
           "Chi-Fang (Anthony) Chen",
@@ -36,7 +60,7 @@
         "revision": "b2d8d3b0596df1176d5a6769d1284132392f5509",
         "sha256": "efb658656c8d0874ed29b9bfb224212ac5e67ea21063024fd6828057c7e1f011"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "ac467b730fab28d318340822a80071fed5c0d7566fd24356f83e2cab797ff3f6"
     }
   }
