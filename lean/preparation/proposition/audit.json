@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The positive-dimensional input and output may have unequal sizes or either size equal to one.",
+      "clause": "finite-complex-channel",
+      "conclusion": "Both equality comparisons are for the same channel, so its Kraus presentation represents a single map in every ratio.",
+      "definitions": "The CPTP channel has arbitrary positive input and output dimensions. The finite Kraus representation ranges over all finite-dimensional CPTP maps and acts as the identity on the auxiliary tensor factors.",
+      "dependencies": "The complex matrix Kraus representation theorem and the local CPTP maps in Eqs. (10)–(11).",
+      "hypotheses": "The sum of the adjoint Kraus matrices times the Kraus matrices is the identity on the input space.",
+      "nonvacuity": "The identity, all unitary conjugations and all replacement channels are represented by finite Kraus families.",
+      "quantifiers": "For every positive n and m and for every channel E from dimension n to dimension m.",
+      "scope_and_credit": "The channel convention is common to both Section II.B questions of Chen, Kato, and Brandão.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Rank-one states and states supported on proper subspaces are admissible. The Hermitian spectral formula applies to all relevant state matrices and marginals.",
+      "clause": "states-and-local-action",
+      "conclusion": "Only the C factor changes to the output factor. The auxiliary marginals are preserved after summing over the output factor.",
+      "definitions": "Positive semidefinite, trace-one complex matrices describe all finite-dimensional density operators and include matrices of deficient rank. The tensor-product Kraus operators give the local output of the same state.",
+      "dependencies": "The density state subtype, the Kronecker product, and the local action in Eqs. (10)–(13).",
+      "hypotheses": "Positivity is preserved by conjugation and sums. The Kraus normalization and cyclic trace preserve trace, including for the auxiliary extension.",
+      "nonvacuity": "With two-dimensional C and the identity channel, a perfectly correlated classical bit on A and C with a pure independent state on B gives positive input information and ratio one for both coefficients. It embeds in all allowed auxiliary dimensions.",
+      "quantifiers": "Each ratio set ranges over all states of the specified input size. The auxiliary index is A in MI and the product of A and B in CMI.",
+      "scope_and_credit": "The source optimizes over quantum states on the chosen systems. Classical states are included as a subclass.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Real.negMulLog takes the value zero at zero, as required for singular states. At dim B equal to one the four-term expression reduces to MI.",
+      "clause": "entropic-information",
+      "conclusion": "The coefficients in both equality comparisons use exactly the entropy information quantities.",
+      "definitions": "The partial traces give the indicated marginals. For a density operator the sum of negative eigenvalue times its logarithm is the von Neumann entropy. Natural logs give a common factor relative to the base-two source and cancel in both ratios. CMI reindexes (A × B) × C as A × (B × C) before tracing A. The CMI terms are AB, BC, B and ABC with signs +, +, −, −. The MI definition uses A, C and AC with signs +, +, −.",
+      "dependencies": "v3 Eq. (1), the relative-entropy definition preceding Eq. (10), and Mathlib Hermitian eigenvalues and Real.negMulLog.",
+      "hypotheses": "The matrices on this path are positive semidefinite and trace one. The relative-entropy definition of MI at v3 p. 9 expands to the same three entropy terms.",
+      "nonvacuity": "With two-dimensional C and the identity channel, a perfectly correlated classical bit on A and C with a pure independent state on B gives positive input information and ratio one for both coefficients. It embeds in all allowed auxiliary dimensions.",
+      "quantifiers": "The entropy expressions apply to every input and its channel output for the stated auxiliary sizes.",
+      "scope_and_credit": "The von Neumann entropy functional in Section II.B is used throughout. Definition 2 of Section III.A.1 supplies a separate trace-norm quantity.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "With dim A equal to one both information quantities vanish, so the target uses dim A at least two. Dim B equal to one is included and reduces CMI to MI. A one-dimensional input makes the ratio domain empty, and a one-dimensional output makes each eligible numerator zero.",
+      "clause": "fixed-size-ratio-optimization",
+      "conclusion": "The nonempty, bounded subset used for each supremum gives the optimal nonnegative contraction coefficient of Eq. (12) or (13).",
+      "definitions": "At each fixed choice of ancillary dimensions, the supremum ranges over all states with a strictly positive input information. Ordinary quantum DPI bounds the ratios between zero and one. Including zero fixes the empty-set convention. The two ratio sets have the parallel positive-denominator and local output definitions.",
+      "dependencies": "Section II.B Eqs. (10)–(13), strong subadditivity for CMI nonnegativity, and the real least upper bound.",
+      "hypotheses": "For MI and CMI, input information is nonnegative. With zero input information, data processing forces zero output information, so these states impose no multiplicative bound.",
+      "nonvacuity": "With two-dimensional C and the identity channel, a perfectly correlated classical bit on A and C with a pure independent state on B gives positive input information and ratio one for both coefficients. It embeds in all allowed auxiliary dimensions.",
+      "quantifiers": "The states are optimized separately for each fixed channel and each fixed auxiliary size. The target then compares all admissible size pairs.",
+      "scope_and_credit": "The dimension question compares coefficients of a single channel. Comparing a pointwise ratio, or comparing the coefficient with local relative entropy, gives different data.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "With dim A equal to one both information quantities vanish, so the target uses dim A at least two. Dim B equal to one is included and reduces CMI to MI. A one-dimensional input makes the ratio domain empty, and a one-dimensional output makes each eligible numerator zero.",
+      "clause": "dimension-comparison",
+      "conclusion": "The Lean proposition states the affirmative joint assertion. An exact refutation can give one channel and one admissible pair of unequal coefficients.",
+      "definitions": "The first equality compares the fixed-size MI optima. The second compares the fixed-size CMI optima, with both sizes allowed to vary.",
+      "dependencies": "Section II.B, v3 PDF pp. 9–10, Eqs. (12)–(13) and the closing paragraph. https://arxiv.org/html/2010.14682v3#S2.SS2.p5",
+      "hypotheses": "The A dimensions are at least two and the B dimensions are at least one. Each side uses arbitrary states in its respective dimensions.",
+      "nonvacuity": "With two-dimensional C and the identity channel, a perfectly correlated classical bit on A and C with a pure independent state on B gives positive input information and ratio one for both coefficients. It embeds in all allowed auxiliary dimensions.",
+      "quantifiers": "Any two allowed choices a, a′ of A size and any two allowed choices b, b′ of conditioning-system size for each E.",
+      "scope_and_credit": "Chi-Fang (Anthony) Chen, Kohtaro Kato, and Fernando G. S. L. Brandão pose the question in arXiv:2010.14682v1 (28 October 2020). The original publication cites the same question in v3 (13 May 2023). Theorem II.1 attributes the classical comparison to Anantharam, Gohari, Kamath, and Nair. The distinct fixed TrureTuring declarations refute Section III.C Conjectures III.1 and III.2.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "14699b938b5a5d85b745fb101be0b15716fb4c835baf81b32af0778b0e4c5a7c",
+  "repository": "lean4human/L4H-20261209-020009-1DDD-QuantumSDPIAuxiliaryDimension",
+  "reviewer_operation": "site-review-gJeXdoWXCVio3bSf2OeeH785lHJjK8h2w8FVfMuePY0",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The authors define the two coefficient ratios in Eqs. (12) and (13), identify the trivial B case, and ask explicitly about independence of auxiliary-system size. Eqs. (1), (10) and (11) fix the information quantities and the channel action. The second question in the closing paragraph of Section II.B asks about fixed-dimension entropy coefficients. The quantum extension of the coefficient equality of Theorem II.1 is its first question. Section III.C separately asks whether some finite bound on auxiliary dimensions suffices. The bilingual original request and frozen manuscript agree mathematically. The preparation file and official Lean target match the request and target digest byte for byte. The cited 2023 date is the frozen version date. The first preprint with the same question dates to 2020.",
+  "source_digest": "efb658656c8d0874ed29b9bfb224212ac5e67ea21063024fd6828057c7e1f011",
+  "target_id": "proposition"
+}

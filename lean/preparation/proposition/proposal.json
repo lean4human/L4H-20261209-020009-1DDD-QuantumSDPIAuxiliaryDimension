@@ -1,0 +1,101 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $C,C'$ be positive-dimensional finite-dimensional complex Hilbert spaces and let $\\mathcal E:C\\to C'$ be an arbitrary completely positive trace-preserving map.",
+      "id": "finite-complex-channel",
+      "lean_fragment": "  ∀ (n m : ℕ), 0 < n → 0 < m → ∀ (E : QSDPIChannel n m),",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "All state variables range over positive semidefinite trace-one operators, including singular states. Write $\\rho'=(\\mathrm{id}\\otimes\\mathcal E)(\\rho)$ with identity on all auxiliary systems.",
+      "id": "states-and-local-action",
+      "lean_fragment": "  ∑ i, let L := (1 : Matrix X X ℂ) ⊗ₖ E.kraus i\n       L * M * Lᴴ",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "With $S(\\tau)=-\\operatorname{Tr}(\\tau\\log\\tau)$ and $0\\log 0=0$, use $I(A:C)=S(A)+S(C)-S(AC)$ and $I(A:C\\mid B)=S(AB)+S(BC)-S(B)-S(ABC)$.",
+      "id": "entropic-information",
+      "lean_fragment": "  qsdpiEntropy (qsdpiTraceRight M) + qsdpiEntropy BC -\n    qsdpiEntropy (qsdpiTraceRight BC) - qsdpiEntropy M",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Write $\\eta_{\\rm MI}(\\mathcal E;a)$ and $\\eta_{\\rm CMI}(\\mathcal E;a,b)$ for the suprema of the respective ratios $I_{\\rho'}/I_\\rho$ over states on systems of the indicated dimensions $a=\\dim A\\ge 2$, $b=\\dim B\\ge1$, keeping only positive denominators and including $0$ in each supremum.",
+      "id": "fixed-size-ratio-optimization",
+      "lean_fragment": "  sSup (insert 0 (qsdpiCMIRatios E a b))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every finite-dimensional quantum channel $\\mathcal E$, are the optimal mutual-information and conditional mutual-information contraction coefficients independent of the auxiliary dimensions? Determine whether $\\eta_{\\rm MI}(\\mathcal E;a)=\\eta_{\\rm MI}(\\mathcal E;a')$ and $\\eta_{\\rm CMI}(\\mathcal E;a,b)=\\eta_{\\rm CMI}(\\mathcal E;a',b')$ for every $a,a'\\ge2$ and $b,b'\\ge1$. Taking $b=1$ gives the mutual-information case.",
+      "id": "dimension-comparison",
+      "lean_fragment": "    ∀ (a a' b b' : ℕ), 2 ≤ a → 2 ≤ a' → 1 ≤ b → 1 ≤ b' →\n      qsdpiEtaMI E a = qsdpiEtaMI E a' ∧ qsdpiEtaCMI E a b = qsdpiEtaCMI E a' b'",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-b2d8d3b0596df1176d5a6769d1284132392f5509",
+  "reading": {
+    "en": {
+      "contribution": "The proposition fixes one finite-dimensional channel and compares the exact optima at every pair of admissible auxiliary sizes. A one-dimensional conditioning system yields ordinary mutual information.",
+      "credit": "Chi-Fang (Anthony) Chen, Kohtaro Kato, and Fernando G. S. L. Brandão pose the question in arXiv:2010.14682v1 (28 October 2020). The original publication cites the same question in v3 (13 May 2023). Theorem II.1 attributes the classical comparison to Anantharam, Gohari, Kamath, and Nair.",
+      "motivation": "A channel’s optimal information-retention factor can depend on the sizes of quantum systems that the channel leaves untouched. Section II.B asks whether this happens for mutual information and conditional mutual information.",
+      "statement": "For every finite-dimensional quantum channel $\\mathcal E$, are the optimal mutual-information and conditional mutual-information contraction coefficients independent of the auxiliary dimensions? Determine whether $\\eta_{\\rm MI}(\\mathcal E;a)=\\eta_{\\rm MI}(\\mathcal E;a')$ and $\\eta_{\\rm CMI}(\\mathcal E;a,b)=\\eta_{\\rm CMI}(\\mathcal E;a',b')$ for every $a,a'\\ge2$ and $b,b'\\ge1$. Taking $b=1$ gives the mutual-information case.",
+      "title": "Auxiliary dimension in quantum strong data processing (Chen–Kato–Brandão, Section II.B)"
+    },
+    "zh": {
+      "contribution": "固定任意一个有限维量子信道，在每组辅助维数下对所有量子态优化，再比较所得的互信息与条件互信息收缩系数。条件系统为一维时即为互信息情形。",
+      "credit": "Chi-Fang (Anthony) Chen、Kohtaro Kato 和 Fernando G. S. L. Brandão 已在 2020 年 10 月 28 日的 arXiv v1 提出此问。本站固定来源为 2023 年 5 月 13 日的 v3。原文定理 II.1 将经典情形的比较归功于 Anantharam、Gohari、Kamath 和 Nair。",
+      "motivation": "作用于一个子系统的量子信道会保留部分相关性。原文第 II.B 节询问，这个最优保留比例是否会随其余系统的维数改变。",
+      "statement": "对于每个有限维量子信道 $\\mathcal E$，互信息与条件互信息的最优收缩系数是否与辅助系统的维数无关？判定对任意 $a,a'\\ge2$ 和 $b,b'\\ge1$，是否有 $\\eta_{\\rm MI}(\\mathcal E;a)=\\eta_{\\rm MI}(\\mathcal E;a')$ 及 $\\eta_{\\rm CMI}(\\mathcal E;a,b)=\\eta_{\\rm CMI}(\\mathcal E;a',b')$。取 $b=1$ 得到互信息情形。",
+      "title": "量子强数据处理系数与辅助维数（Chen–Kato–Brandão，第 II.B 节）"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-020009-1DDD-QuantumSDPIAuxiliaryDimension",
+  "review_scope": {
+    "boundary_cases": "With dim A equal to one both information quantities vanish, so the target uses dim A at least two. Dim B equal to one is included and reduces CMI to MI. A one-dimensional input makes the ratio domain empty, and a one-dimensional output makes each eligible numerator zero.",
+    "correspondence": {
+      "conclusion": "The target asserts simultaneously that the fixed-size MI coefficient is constant in A and the fixed-size CMI coefficient is constant in A and B.",
+      "correspondence": "At each fixed choice of ancillary dimensions, the supremum ranges over all states with a strictly positive input information. Ordinary quantum DPI bounds the ratios between zero and one. Including zero fixes the empty-set convention. Rescaling from bits to nats preserves the ratios. Section II.B explicitly identifies the trivial B case.",
+      "definitions": "Positive semidefinite, trace-one complex matrices describe all finite-dimensional density operators and include matrices of deficient rank. The partial traces give the indicated marginals. For a density operator the sum of negative eigenvalue times its logarithm is the von Neumann entropy. Natural logs give a common factor relative to the base-two source and cancel in both ratios.",
+      "hypotheses": "The CPTP channel has arbitrary positive input and output dimensions. The finite Kraus representation ranges over all finite-dimensional CPTP maps and acts as the identity on the auxiliary tensor factors. With dim A equal to one both information quantities vanish, so the target uses dim A at least two. Dim B equal to one is included and reduces CMI to MI. A one-dimensional input makes the ratio domain empty, and a one-dimensional output makes each eligible numerator zero.",
+      "reviewer": "site-review-gJeXdoWXCVio3bSf2OeeH785lHJjK8h2w8FVfMuePY0",
+      "scope": "The second question in the closing paragraph of Section II.B asks about fixed-dimension entropy coefficients. The quantum extension of the coefficient equality of Theorem II.1 is its first question. Section III.C separately asks whether some finite bound on auxiliary dimensions suffices.",
+      "source_statement": "Section II.B, v3 PDF pp. 9–10, Eqs. (12)–(13) and the closing paragraph. https://arxiv.org/html/2010.14682v3#S2.SS2.p5"
+    },
+    "dependencies": "Von Neumann entropy and finite-dimensional Kraus representations, partial traces and monotonicity in v3 Eqs. (10)–(13). The frozen Lean file imports only the three displayed Mathlib modules.",
+    "domains": "All finite-dimensional complex quantum channels between positive dimensions and all corresponding density matrices, including singular ones.",
+    "nonvacuity": "With two-dimensional C and the identity channel, a perfectly correlated classical bit on A and C with a pure independent state on B gives positive input information and ratio one for both coefficients. It embeds in all allowed auxiliary dimensions.",
+    "preparer": "site-publication-b2d8d3b0596df1176d5a6769d1284132392f5509",
+    "reviewer": "site-review-gJeXdoWXCVio3bSf2OeeH785lHJjK8h2w8FVfMuePY0",
+    "source_sha256": "efb658656c8d0874ed29b9bfb224212ac5e67ea21063024fd6828057c7e1f011",
+    "target_digest": "ac467b730fab28d318340822a80071fed5c0d7566fd24356f83e2cab797ff3f6"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Chi-Fang (Anthony) Chen",
+      "Kohtaro Kato",
+      "Fernando G. S. L. Brandão"
+    ],
+    "locator": "Section II.B, PDF pp. 9–10, Eqs. (12)–(15) and the paragraph ending “it remains open whether Theorem II.1 also holds, or whether the strong DPI constants are independent of the size of the auxiliary systems or not.” Second clause, independence of auxiliary system size.",
+    "path": "README.md",
+    "prior_credit": "Anantharam, Gohari, Kamath, and Nair give the classical mutual-information result cited as Theorem II.1's reference [18]. At the cited TrureTuring revision, the entropy refutation concerns the scalar-correctable-algebra strict bound in Conjecture III.1. The trace-norm refutation concerns the distinct functional in Conjecture III.2. The two registered refutations give no comparison of optimal entropy coefficients across auxiliary dimensions.",
+    "revision": "b2d8d3b0596df1176d5a6769d1284132392f5509",
+    "sha256": "efb658656c8d0874ed29b9bfb224212ac5e67ea21063024fd6828057c7e1f011"
+  },
+  "source_digest": "efb658656c8d0874ed29b9bfb224212ac5e67ea21063024fd6828057c7e1f011",
+  "sources": {
+    "README.md": {
+      "sha256": "efb658656c8d0874ed29b9bfb224212ac5e67ea21063024fd6828057c7e1f011"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Analysis.Matrix.PosDef\nimport Mathlib.Analysis.SpecialFunctions.Log.NegMulLog\nimport Mathlib.LinearAlgebra.Matrix.Kronecker\n\nopen Matrix\nopen scoped BigOperators ComplexOrder Kronecker\n\nabbrev QSDPIState (X : Type) [Fintype X] [DecidableEq X] :=\n  { M : Matrix X X ℂ // M.PosSemidef ∧ M.trace = 1 }\n\n/-- A finite Kraus presentation of a CPTP map from dimension `n` to dimension `m`. -/\nstructure QSDPIChannel (n m : ℕ) where\n  krausCount : ℕ\n  kraus : Fin krausCount → Matrix (Fin m) (Fin n) ℂ\n  tracePreserving : ∑ i, (kraus i)ᴴ * kraus i = 1\n\ndef qsdpiApply {n m : ℕ} (E : QSDPIChannel n m) (M : Matrix (Fin n) (Fin n) ℂ) :\n    Matrix (Fin m) (Fin m) ℂ :=\n  ∑ i, E.kraus i * M * (E.kraus i)ᴴ\n\ndef qsdpiApplyRight {X : Type} [Fintype X] [DecidableEq X]\n    {n m : ℕ} (E : QSDPIChannel n m)\n    (M : Matrix (X × Fin n) (X × Fin n) ℂ) : Matrix (X × Fin m) (X × Fin m) ℂ :=\n  ∑ i, let L := (1 : Matrix X X ℂ) ⊗ₖ E.kraus i\n       L * M * Lᴴ\n\ndef qsdpiTraceRight {X Y : Type} [Fintype Y] (M : Matrix (X × Y) (X × Y) ℂ) :\n    Matrix X X ℂ :=\n  fun x x' => ∑ y, M (x, y) (x', y)\n\ndef qsdpiTraceLeft {X Y : Type} [Fintype X] (M : Matrix (X × Y) (X × Y) ℂ) :\n    Matrix Y Y ℂ :=\n  fun y y' => ∑ x, M (x, y) (x, y')\n\nnoncomputable def qsdpiEntropy {X : Type} [Fintype X] [DecidableEq X] (M : Matrix X X ℂ) : ℝ :=\n  if h : M.IsHermitian then ∑ x, Real.negMulLog (h.eigenvalues x) else 0\n\nnoncomputable def qsdpiMI {A C : Type} [Fintype A] [DecidableEq A] [Fintype C] [DecidableEq C]\n    (M : Matrix (A × C) (A × C) ℂ) : ℝ :=\n  qsdpiEntropy (qsdpiTraceRight M) + qsdpiEntropy (qsdpiTraceLeft M) - qsdpiEntropy M\n\nnoncomputable def qsdpiCMI {A B C : Type} [Fintype A] [DecidableEq A] [Fintype B] [DecidableEq B]\n    [Fintype C] [DecidableEq C] (M : Matrix ((A × B) × C) ((A × B) × C) ℂ) : ℝ :=\n  let reassociate : A × (B × C) → (A × B) × C := fun (a, b, c) => ((a, b), c)\n  let BC := qsdpiTraceLeft (M.submatrix reassociate reassociate)\n  qsdpiEntropy (qsdpiTraceRight M) + qsdpiEntropy BC -\n    qsdpiEntropy (qsdpiTraceRight BC) - qsdpiEntropy M\n\nnoncomputable def qsdpiMIRatios {n m : ℕ} (E : QSDPIChannel n m) (a : ℕ) : Set ℝ :=\n  { r | ∃ ρ : QSDPIState (Fin a × Fin n),\n    0 < qsdpiMI ρ.1 ∧ r = qsdpiMI (qsdpiApplyRight E ρ.1) / qsdpiMI ρ.1 }\n\nnoncomputable def qsdpiCMIRatios {n m : ℕ} (E : QSDPIChannel n m) (a b : ℕ) : Set ℝ :=\n  { r | ∃ ρ : QSDPIState ((Fin a × Fin b) × Fin n),\n    0 < qsdpiCMI ρ.1 ∧ r = qsdpiCMI (qsdpiApplyRight E ρ.1) / qsdpiCMI ρ.1 }\n\nnoncomputable def qsdpiEtaMI {n m : ℕ} (E : QSDPIChannel n m) (a : ℕ) : ℝ :=\n  sSup (insert 0 (qsdpiMIRatios E a))\n\nnoncomputable def qsdpiEtaCMI {n m : ℕ} (E : QSDPIChannel n m) (a b : ℕ) : ℝ :=\n  sSup (insert 0 (qsdpiCMIRatios E a b))\n\n/-- Section II.B asks whether the optimal coefficients are independent of the auxiliary dimensions. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (n m : ℕ), 0 < n → 0 < m → ∀ (E : QSDPIChannel n m),\n    ∀ (a a' b b' : ℕ), 2 ≤ a → 2 ≤ a' → 1 ≤ b → 1 ≤ b' →\n      qsdpiEtaMI E a = qsdpiEtaMI E a' ∧ qsdpiEtaCMI E a b = qsdpiEtaCMI E a' b'\n",
+    "state": "preparing",
+    "target_digest": "ac467b730fab28d318340822a80071fed5c0d7566fd24356f83e2cab797ff3f6"
+  },
+  "target_id": "proposition"
+}
