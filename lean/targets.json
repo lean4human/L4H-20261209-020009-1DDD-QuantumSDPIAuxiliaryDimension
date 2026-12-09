@@ -9,5 +9,35 @@
   "harness_revision": "3c7feca4c5b3db77c2eb837228d8c3240ce17095",
   "repository": "lean4human/L4H-20261209-020009-1DDD-QuantumSDPIAuxiliaryDimension",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For every finite-dimensional quantum channel $\\mathcal E$, are the optimal mutual-information and conditional mutual-information contraction coefficients independent of the auxiliary dimensions? Determine whether $\\eta_{\\rm MI}(\\mathcal E;a)=\\eta_{\\rm MI}(\\mathcal E;a')$ and $\\eta_{\\rm CMI}(\\mathcal E;a,b)=\\eta_{\\rm CMI}(\\mathcal E;a',b')$ for every $a,a'\\ge2$ and $b,b'\\ge1$. Taking $b=1$ gives the mutual-information case.",
+          "title": "Auxiliary dimension in quantum strong data processing (Chen–Kato–Brandão, Section II.B)",
+          "value": "This asks whether the same optimal factor works at every nontrivial size of the auxiliary system, including a trivial conditioning system."
+        },
+        "zh": {
+          "statement": "对于每个有限维量子信道 $\\mathcal E$，互信息与条件互信息的最优收缩系数是否与辅助系统的维数无关？判定对任意 $a,a'\\ge2$ 和 $b,b'\\ge1$，是否有 $\\eta_{\\rm MI}(\\mathcal E;a)=\\eta_{\\rm MI}(\\mathcal E;a')$ 及 $\\eta_{\\rm CMI}(\\mathcal E;a,b)=\\eta_{\\rm CMI}(\\mathcal E;a',b')$。取 $b=1$ 得到互信息情形。",
+          "title": "量子强数据处理系数与辅助维数（Chen–Kato–Brandão，第 II.B 节）",
+          "value": "该问题检验各个非平凡辅助系统维数下的最优因子是否相同，允许条件系统为一维。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Chi-Fang (Anthony) Chen",
+          "Kohtaro Kato",
+          "Fernando G. S. L. Brandão"
+        ],
+        "locator": "Section II.B, PDF pp. 9–10, Eqs. (12)–(15) and the paragraph ending “it remains open whether Theorem II.1 also holds, or whether the strong DPI constants are independent of the size of the auxiliary systems or not.” Second clause, independence of auxiliary system size.",
+        "path": "README.md",
+        "prior_credit": "Anantharam, Gohari, Kamath, and Nair give the classical mutual-information result cited as Theorem II.1's reference [18]. At the cited TrureTuring revision, the entropy refutation concerns the scalar-correctable-algebra strict bound in Conjecture III.1. The trace-norm refutation concerns the distinct functional in Conjecture III.2. The two registered refutations give no comparison of optimal entropy coefficients across auxiliary dimensions.",
+        "revision": "b2d8d3b0596df1176d5a6769d1284132392f5509",
+        "sha256": "efb658656c8d0874ed29b9bfb224212ac5e67ea21063024fd6828057c7e1f011"
+      },
+      "state": "preparing",
+      "target_digest": "ac467b730fab28d318340822a80071fed5c0d7566fd24356f83e2cab797ff3f6"
+    }
+  }
 }
